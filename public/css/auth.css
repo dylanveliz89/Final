@@ -8,12 +8,29 @@
 
 /* Página de login */
 .login-page {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    /* CAMBIO: Aquí puedes poner tu imagen de fondo */
+    background: url('../images/tu_fondo.jpg') center center / cover no-repeat;
+    /* Si no tienes imagen, mantiene el gradiente como respaldo */
+    background-color: #667eea;
+    background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 1rem;
+    position: relative;
+}
+
+/* Overlay para mejorar legibilidad si usas imagen de fondo */
+.login-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(102, 126, 234, 0.3); /* Overlay semi-transparente */
+    z-index: 1;
 }
 
 /* Contenedor principal del login */
@@ -21,13 +38,19 @@
     width: 100%;
     max-width: 450px;
     margin: 0 auto;
+    position: relative;
+    z-index: 2; /* Por encima del overlay */
 }
 
 /* Tarjeta del formulario de login */
 .login-card {
-    background: white;
+    /* CAMBIO: Fondo transparente en lugar de blanco */
+    background: rgba(255, 255, 255, 0.15); /* Transparente con un toque de blanco */
+    backdrop-filter: blur(20px); /* Efecto de cristal esmerilado */
+    -webkit-backdrop-filter: blur(20px); /* Compatibilidad Safari */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Borde sutil */
     border-radius: var(--border-radius-lg);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
     padding: 3rem 2rem;
     width: 100%;
     position: relative;
@@ -56,10 +79,10 @@
 }
 
 .logo {
-    width: 80px;
-    height: 80px;
+    width: 240px; /* CAMBIO: Triplicado el tamaño (de 80px a 240px) */
+    height: 240px;
     object-fit: contain;
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3)); /* Sombra más pronunciada */
 }
 
 /* Si no hay logo, mostrar un ícono por defecto */
@@ -73,16 +96,18 @@
 .system-title {
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--text-primary);
+    color: white; /* CAMBIO: Texto blanco para contrastar con fondo transparente */
     margin-bottom: 0.75rem;
     letter-spacing: -0.025em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Sombra para mejor legibilidad */
 }
 
 .login-subtitle {
-    color: var(--text-secondary);
+    color: rgba(255, 255, 255, 0.9); /* CAMBIO: Texto blanco semi-transparente */
     font-size: 0.875rem;
     line-height: 1.5;
     margin-bottom: 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 /* Formulario de login */
@@ -101,8 +126,9 @@
     gap: 0.5rem;
     margin-bottom: 0.75rem;
     font-weight: 500;
-    color: var(--text-primary);
+    color: white; /* CAMBIO: Etiquetas en blanco */
     font-size: 0.875rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 .login-form .form-label i {
@@ -114,20 +140,22 @@
 .login-form .form-input {
     padding: 1rem 1.25rem;
     font-size: 0.875rem;
-    border: 2px solid #e2e8f0;
+    border: 2px solid rgba(255, 255, 255, 0.3); /* CAMBIO: Bordes semi-transparentes */
     border-radius: var(--border-radius);
     transition: all 0.2s ease;
-    background-color: #f8fafc;
+    background-color: rgba(255, 255, 255, 0.1); /* CAMBIO: Fondo semi-transparente */
+    color: white; /* CAMBIO: Texto blanco */
+    backdrop-filter: blur(10px);
 }
 
 .login-form .form-input:focus {
-    background-color: white;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(37, 99, 235, 0.8);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
 }
 
 .login-form .form-input::placeholder {
-    color: #9ca3af;
+    color: rgba(255, 255, 255, 0.7); /* CAMBIO: Placeholder blanco semi-transparente */
 }
 
 /* Contenedor de contraseña con botón de mostrar/ocultar */
@@ -163,7 +191,8 @@
     gap: 0.75rem;
     cursor: pointer;
     font-size: 0.875rem;
-    color: var(--text-secondary);
+    color: rgba(255, 255, 255, 0.9); /* CAMBIO: Texto blanco */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 .checkbox-input {
@@ -241,13 +270,14 @@
     text-align: center;
     margin-top: 2.5rem;
     padding-top: 2rem;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2); /* CAMBIO: Borde semi-transparente */
 }
 
 .login-footer p {
-    color: var(--text-secondary);
+    color: rgba(255, 255, 255, 0.8); /* CAMBIO: Texto blanco semi-transparente */
     font-size: 0.75rem;
     margin: 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 /* Mensajes de error específicos de campos */
