@@ -1,18 +1,48 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
 |
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
+| Aquí se registran las rutas web de la aplicación. Estas rutas se cargan
+| por el RouteServiceProvider dentro de un grupo que contiene el middleware
+| "web". ¡Ahora crea algo genial!
 |
 */
 
+// Ruta raíz - Redirigir al login
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
+});
+
+// Rutas de Autenticación (solo para invitados no autenticados)
+Route::middleware('guest')->group(function () {
+    // Mostrar formulario de login
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    
+    // Procesar login
+    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+});
+
+// Rutas protegidas (solo para usuarios autenticados)
+Route::middleware('auth')->group(function () {
+    // Dashboard principal
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    
+    // Perfil de usuario
+    Route::get('/profile', [DashboardController::class, 'profile'])->name('profile');
+    
+    // Cerrar sesión
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+});
+
+// Rutas futuras para CRUD de usuarios (las agregaremos después)
+Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+    // Aquí irán las rutas del catálogo de usuarios
+    // Route::resource('users', UserController::class);
 });
