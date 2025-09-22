@@ -10,7 +10,7 @@
         <!-- Logo y título del sistema -->
         <div class="login-header">
             <div class="logo-container">
-                <img src="{{ asset('Logo_Macro.png') }}" alt="Logo Sistema" class="logo">
+                <img src="{{ asset('logo macro.png') }}" alt="Logo Sistema" class="logo">
             </div>
             <h1 class="system-title">SYSCUBE / GRUPO MACRO</h1>
             <p class="login-subtitle">Para acceder favor ingresar su email y contraseña</p>
@@ -133,6 +133,13 @@ document.addEventListener('DOMContentLoaded', function() {
     if (errorInput) {
         errorInput.focus();
     }
+    
+    // Verificar que la imagen de fondo se carga correctamente
+    console.log('Verificando fondo de la página de login...');
+    console.log('Ruta de la imagen esperada: {{ asset("images/fondo1.png") }}');
 });
 </script>
+
+<!-- Script para verificar carga de imagen de fondo -->
+<script src="{{ asset('js/check-background.js') }}"></script>
 @endsection

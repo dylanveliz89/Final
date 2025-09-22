@@ -8,11 +8,10 @@
 
 /* Página de login */
 .login-page {
-    /* CAMBIO: Aquí puedes poner tu imagen de fondo */
-    background: url('../images/tu_fondo.jpg') center center / cover no-repeat;
-    /* Si no tienes imagen, mantiene el gradiente como respaldo */
-    background-color: #667eea;
-    background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    /* CORREGIDO: Aseguramos la ruta correcta a la imagen (sin '../') */
+    background: url('/images/fondo1.png') center center / cover no-repeat fixed;
+    /* NOTA: En Laravel, las rutas públicas comienzan desde 'public', así que no usamos '../' */
+    background-color: #f0f0f0; /* Color fallback muy claro si no carga la imagen */
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -29,7 +28,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(102, 126, 234, 0.3); /* Overlay semi-transparente */
+    background: rgba(0, 0, 0, 0.4); /* Overlay oscuro pero sutil para ver el fondo pero mantener legibilidad */
     z-index: 1;
 }
 
@@ -44,17 +43,16 @@
 
 /* Tarjeta del formulario de login */
 .login-card {
-    /* CAMBIO: Fondo transparente en lugar de blanco */
-    background: rgba(255, 255, 255, 0.15); /* Transparente con un toque de blanco */
-    backdrop-filter: blur(20px); /* Efecto de cristal esmerilado */
-    -webkit-backdrop-filter: blur(20px); /* Compatibilidad Safari */
+    /* CORREGIDO: Fondo ligeramente translúcido para mejor legibilidad */
+    background: rgba(255, 255, 255, 0.15); /* Fondo translúcido */
+    backdrop-filter: blur(5px); /* Efecto cristal sutil */
     border: 1px solid rgba(255, 255, 255, 0.2); /* Borde sutil */
-    border-radius: var(--border-radius-lg);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
-    padding: 3rem 2rem;
+    border-radius: 15px; /* Bordes redondeados */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    padding: 2rem 1.5rem; /* Más padding horizontal */
     width: 100%;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
 }
 
 /* Efecto de fondo sutil */
@@ -71,18 +69,18 @@
 /* Header del login */
 .login-header {
     text-align: center;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2rem; 
 }
 
 .logo-container {
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.5rem; /* REDUCIDO: Para acercar el logo al texto */
 }
 
 .logo {
-    width: 240px; /* CAMBIO: Triplicado el tamaño (de 80px a 240px) */
-    height: 240px;
+    width: 200px; /* CORREGIDO: Tamaño normal, no tan grande */
+    height: 200px;
     object-fit: contain;
-    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3)); /* Sombra más pronunciada */
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4)); /* Sombra más fuerte para destacar */
 }
 
 /* Si no hay logo, mostrar un ícono por defecto */
@@ -140,22 +138,23 @@
 .login-form .form-input {
     padding: 1rem 1.25rem;
     font-size: 0.875rem;
-    border: 2px solid rgba(255, 255, 255, 0.3); /* CAMBIO: Bordes semi-transparentes */
+    border: 2px solid rgba(255, 255, 255, 0.4); /* CAMBIO: Bordes más visibles */
     border-radius: var(--border-radius);
     transition: all 0.2s ease;
-    background-color: rgba(255, 255, 255, 0.1); /* CAMBIO: Fondo semi-transparente */
+    background-color: rgba(255, 255, 255, 0.2); /* CAMBIO: Fondo más visible sin caja */
     color: white; /* CAMBIO: Texto blanco */
     backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* CAMBIO: Sombra para destacar campos */
 }
 
 .login-form .form-input:focus {
-    background-color: rgba(255, 255, 255, 0.2);
-    border-color: rgba(37, 99, 235, 0.8);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+    background-color: rgba(255, 255, 255, 0.3);
+    border-color: rgba(37, 99, 235, 0.9);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4), 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
 .login-form .form-input::placeholder {
-    color: rgba(255, 255, 255, 0.7); /* CAMBIO: Placeholder blanco semi-transparente */
+    color: rgba(255, 255, 255, 0.8); /* CAMBIO: Placeholder más visible */
 }
 
 /* Contenedor de contraseña con botón de mostrar/ocultar */
@@ -253,12 +252,12 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.3);
+    box-shadow: 0 6px 20px 0 rgba(37, 99, 235, 0.4); /* CAMBIO: Sombra más destacada */
 }
 
 .login-button:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px 0 rgba(37, 99, 235, 0.4);
+    transform: translateY(-2px); /* CAMBIO: Efecto más pronunciado */
+    box-shadow: 0 8px 25px 0 rgba(37, 99, 235, 0.5);
 }
 
 .login-button:active {
@@ -268,16 +267,16 @@
 /* Footer del login */
 .login-footer {
     text-align: center;
-    margin-top: 2.5rem;
-    padding-top: 2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.2); /* CAMBIO: Borde semi-transparente */
+    margin-top: 2rem; /* CAMBIO: Menos margen superior */
+    padding-top: 1.5rem; /* CAMBIO: Menos padding */
+    border-top: none; /* CAMBIO: Sin borde ya que no hay caja */
 }
 
 .login-footer p {
-    color: rgba(255, 255, 255, 0.8); /* CAMBIO: Texto blanco semi-transparente */
+    color: rgba(255, 255, 255, 0.9); /* CAMBIO: Más visible */
     font-size: 0.75rem;
     margin: 0;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* CAMBIO: Sombra más fuerte */
 }
 
 /* Mensajes de error específicos de campos */
