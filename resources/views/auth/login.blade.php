@@ -2,104 +2,104 @@
 
 @section('title', 'Iniciar Sesión - Sistema Web')
 
-@section('body-class', 'login-page')
-
 @section('content')
-<div class="login-container">
-    <div class="login-card">
-        <!-- Logo y título del sistema -->
-        <div class="login-header">
-            <div class="logo-container">
-                <img src="{{ asset('logo macro.png') }}" alt="Logo Sistema" class="logo">
-            </div>
-            <h1 class="system-title">SYSCUBE / GRUPO MACRO</h1>
-            <p class="login-subtitle">Para acceder favor ingresar su email y contraseña</p>
-        </div>
-
-        <!-- Formulario de login -->
-        <form method="POST" action="{{ route('login.post') }}" class="login-form">
-            @csrf
-            
-            <!-- Campo Email -->
-            <div class="form-group">
-                <label for="email" class="form-label">
-                    <i class="fas fa-envelope"></i>
-                    Email
-                </label>
-                <input 
-                    type="email" 
-                    id="email" 
-                    name="email" 
-                    class="form-input @error('email') error @enderror" 
-                    value="{{ old('email') }}" 
-                    placeholder="tu@email.com"
-                    required
-                    autocomplete="email"
-                    autofocus
-                >
-                @error('email')
-                    <span class="error-message">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        {{ $message }}
-                    </span>
-                @enderror
-            </div>
-
-            <!-- Campo Contraseña -->
-            <div class="form-group">
-                <label for="password" class="form-label">
-                    <i class="fas fa-lock"></i>
-                    Contraseña
-                </label>
-                <div class="password-input-container">
-                    <input 
-                        type="password" 
-                        id="password" 
-                        name="password" 
-                        class="form-input @error('password') error @enderror" 
-                        placeholder="Tu contraseña"
-                        required
-                        autocomplete="current-password"
-                    >
-                    <button type="button" class="password-toggle" onclick="togglePassword()">
-                        <i class="fas fa-eye" id="password-toggle-icon"></i>
-                    </button>
+<div class="container">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h2 class="mb-0">SYSCUBE / GRUPO MACRO</h2>
+                    <p class="mb-0 small">Para acceder favor ingresar su email y contraseña</p>
                 </div>
-                @error('password')
-                    <span class="error-message">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        {{ $message }}
-                    </span>
-                @enderror
-            </div>
+                
+                <div class="card-body p-4">
+                    <!-- Formulario de login -->
+                    <form method="POST" action="{{ route('login.post') }}">
+                        @csrf
+                        
+                        <!-- Campo Email -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label">
+                                <i class="fas fa-envelope"></i>
+                                Email
+                            </label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                class="form-control @error('email') is-invalid @enderror" 
+                                value="{{ old('email') }}" 
+                                placeholder="tu@email.com"
+                                required
+                                autocomplete="email"
+                                autofocus
+                            >
+                            @error('email')
+                                <div class="invalid-feedback">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    {{ $message }}
+                                </div>
+                            @enderror
+                        </div>
 
-            <!-- Recordar sesión -->
-            <div class="form-group remember-group">
-                <label class="checkbox-label">
-                    <input type="checkbox" name="remember" class="checkbox-input">
-                    <span class="checkbox-custom"></span>
-                    Recordar mi sesión
-                </label>
-            </div>
+                        <!-- Campo Contraseña -->
+                        <div class="mb-3">
+                            <label for="password" class="form-label">
+                                <i class="fas fa-lock"></i>
+                                Contraseña
+                            </label>
+                            <div class="input-group">
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password" 
+                                    class="form-control @error('password') is-invalid @enderror" 
+                                    placeholder="Tu contraseña"
+                                    required
+                                    autocomplete="current-password"
+                                >
+                                <button type="button" class="btn btn-outline-secondary" onclick="togglePassword()">
+                                    <i class="fas fa-eye" id="password-toggle-icon"></i>
+                                </button>
+                                @error('password')
+                                    <div class="invalid-feedback">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                        </div>
 
-            <!-- Mensajes de error generales -->
-            @error('login')
-                <div class="login-error">
-                    <i class="fas fa-exclamation-circle"></i>
-                    {{ $message }}
+                        <!-- Recordar sesión -->
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" name="remember" class="form-check-input" id="remember">
+                            <label class="form-check-label" for="remember">
+                                Recordar mi sesión
+                            </label>
+                        </div>
+
+                        <!-- Mensajes de error generales -->
+                        @error('login')
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-circle"></i>
+                                {{ $message }}
+                            </div>
+                        @enderror
+
+                        <!-- Botón de login -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-sign-in-alt"></i>
+                                Iniciar Sesión
+                            </button>
+                        </div>
+                    </form>
                 </div>
-            @enderror
-
-            <!-- Botón de login -->
-            <button type="submit" class="login-button">
-                <i class="fas fa-sign-in-alt"></i>
-                Iniciar Sesión
-            </button>
-        </form>
-
-        <!-- Footer -->
-        <div class="login-footer">
-            <p>&copy; {{ date('Y') }} Desarrollo Web - Proyecto Final</p>
+                
+                <div class="card-footer text-center text-muted py-3">
+                    &copy; {{ date('Y') }} Desarrollo Web - Proyecto Final
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -109,7 +109,6 @@
 <script>
 /**
  * Función para mostrar/ocultar contraseña
- * EXPLICACIÓN: Esta función permite al usuario ver su contraseña mientras la escribe
  */
 function togglePassword() {
     const passwordInput = document.getElementById('password');
@@ -126,20 +125,12 @@ function togglePassword() {
 
 /**
  * Auto-focus en el primer campo con error
- * EXPLICACIÓN: Si hay errores, enfocar automáticamente el campo problemático
  */
 document.addEventListener('DOMContentLoaded', function() {
-    const errorInput = document.querySelector('.form-input.error');
+    const errorInput = document.querySelector('.is-invalid');
     if (errorInput) {
         errorInput.focus();
     }
-    
-    // Verificar que la imagen de fondo se carga correctamente
-    console.log('Verificando fondo de la página de login...');
-    console.log('Ruta de la imagen esperada: {{ asset("images/fondo1.png") }}');
 });
 </script>
-
-<!-- Script para verificar carga de imagen de fondo -->
-<script src="{{ asset('js/check-background.js') }}"></script>
 @endsection
