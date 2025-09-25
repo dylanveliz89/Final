@@ -1,0 +1,607 @@
+/**/**
+
+ * ESTILOS PARA ADMIN - ITOP STYLE * ESTILOS PARA LA GESTIÓN DE USUARIOS - ADMIN.CSS
+
+ * ============================== * ===============================================
+
+ *  * 
+
+ * Estilos inspirados en iTOP para la gestión de usuarios y roles * Estilos específicos para la gestión de usuarios con modales
+
+ * Simple, limpio y fácil de entender * Incluye tablas responsivas y estilos para los modales CRUD
+
+ */ */
+
+
+
+/* Base para el estilo admin iTOP *//* Contenedor principal */
+
+.admin-container {.container-fluid {
+
+    font-family: Arial, sans-serif;    padding: 1.5rem;
+
+    background-color: #f5f7f9;}
+
+    min-height: 100vh;
+
+    padding: 20px;/* Encabezado con título y botón */
+
+}.d-flex.justify-content-between {
+
+    margin-bottom: 1.5rem;
+
+/* Encabezado del panel */}
+
+.admin-header {
+
+    background-color: #f0f0f0;.d-flex.justify-content-between h1 {
+
+    border: 1px solid #ddd;    color: var(--text-primary);
+
+    padding: 15px;    font-weight: 600;
+
+    margin-bottom: 20px;    margin: 0;
+
+    border-radius: 4px;}
+
+    display: flex;
+
+    justify-content: space-between;/* Tabla de usuarios */
+
+    align-items: center;.card {
+
+}    border-radius: var(--border-radius);
+
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+
+.admin-title {    overflow: hidden;
+
+    font-size: 24px;}
+
+    color: #333;
+
+    margin: 0;.table {
+
+}    width: 100%;
+
+    margin-bottom: 0;
+
+.admin-actions {    color: var(--text-primary);
+
+    display: flex;}
+
+    gap: 10px;
+
+}.table th {
+
+    background-color: #f8f9fa;
+
+/* Contenedor principal */    color: var(--text-secondary);
+
+.admin-content {    font-weight: 600;
+
+    background-color: white;    text-transform: uppercase;
+
+    border: 1px solid #ddd;    font-size: 0.75rem;
+
+    border-radius: 4px;    letter-spacing: 0.5px;
+
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);    border-bottom: 2px solid #dee2e6;
+
+    overflow: hidden;    padding: 0.75rem;
+
+}}
+
+
+
+/* Barra de búsqueda */.table td {
+
+.search-bar {    padding: 0.75rem;
+
+    padding: 15px;    vertical-align: middle;
+
+    background-color: #f8f8f8;    border-top: 1px solid #dee2e6;
+
+    border-bottom: 1px solid #ddd;}
+
+    display: flex;
+
+    justify-content: space-between;.table-striped tbody tr:nth-of-type(odd) {
+
+    align-items: center;    background-color: rgba(0, 0, 0, 0.02);
+
+}}
+
+
+
+.search-input {.table-hover tbody tr:hover {
+
+    padding: 8px 12px;    background-color: rgba(0, 0, 0, 0.04);
+
+    border: 1px solid #ddd;}
+
+    border-radius: 4px;
+
+    font-size: 14px;/* Badges de roles */
+
+    width: 300px;.badge {
+
+    max-width: 100%;    padding: 0.4rem 0.6rem;
+
+}    font-weight: 500;
+
+    border-radius: 30px;
+
+/* Tabla de datos estilo iTOP */    margin-right: 0.25rem;
+
+.itop-table {    font-size: 0.75rem;
+
+    width: 100%;}
+
+    border-collapse: collapse;
+
+}.bg-danger {
+
+    background-color: #dc3545 !important;
+
+.itop-table th {}
+
+    background-color: #f0f0f0;
+
+    color: #333;.bg-primary {
+
+    font-weight: bold;    background-color: #0d6efd !important;
+
+    text-align: left;}
+
+    padding: 12px 15px;
+
+    border-bottom: 2px solid #ddd;.bg-secondary {
+
+}    background-color: #6c757d !important;
+
+}
+
+.itop-table td {
+
+    padding: 10px 15px;/* Botones de acción */
+
+    border-bottom: 1px solid #eee;.btn-group-sm > .btn {
+
+}    padding: 0.25rem 0.5rem;
+
+    font-size: 0.875rem;
+
+.itop-table tr:hover {    border-radius: 0.2rem;
+
+    background-color: #f9f9f9;}
+
+}
+
+.btn-info {
+
+.itop-table .empty-row td {    color: #fff;
+
+    text-align: center;    background-color: #0dcaf0;
+
+    padding: 30px;    border-color: #0dcaf0;
+
+    color: #888;}
+
+}
+
+.btn-danger {
+
+/* Botones de acción */    color: #fff;
+
+.action-buttons {    background-color: #dc3545;
+
+    display: flex;    border-color: #dc3545;
+
+    gap: 5px;}
+
+}
+
+/* Modales */
+
+.btn-action {.modal-dialog-centered {
+
+    background: none;    display: flex;
+
+    border: none;    align-items: center;
+
+    font-size: 16px;    min-height: calc(100% - 3.5rem);
+
+    cursor: pointer;}
+
+    padding: 5px;
+
+    border-radius: 4px;.modal-content {
+
+    color: #555;    border-radius: var(--border-radius);
+
+    transition: background-color 0.2s, color 0.2s;    border: none;
+
+}    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+}
+
+.btn-action:hover {
+
+    background-color: #f0f0f0;.modal-header {
+
+}    background-color: #f8f9fa;
+
+    padding: 1rem 1.5rem;
+
+.btn-edit {    border-bottom: 1px solid #e9ecef;
+
+    color: #1976d2;}
+
+}
+
+.modal-title {
+
+.btn-edit:hover {    font-weight: 600;
+
+    color: #0d47a1;    color: var(--text-primary);
+
+}    font-size: 1.25rem;
+
+    display: flex;
+
+.btn-delete {    align-items: center;
+
+    color: #e53935;}
+
+}
+
+.modal-title i {
+
+.btn-delete:hover {    margin-right: 0.5rem;
+
+    color: #b71c1c;    color: var(--primary-color);
+
+}}
+
+
+
+/* Botones principales */.modal-body {
+
+.btn {    padding: 1.5rem;
+
+    display: inline-block;}
+
+    padding: 8px 16px;
+
+    background-color: #f0f0f0;.modal-footer {
+
+    border: 1px solid #ddd;    padding: 1rem 1.5rem;
+
+    border-radius: 4px;    border-top: 1px solid #e9ecef;
+
+    font-size: 14px;}
+
+    font-weight: normal;
+
+    color: #333;/* Campos de formulario */
+
+    text-decoration: none;.form-label {
+
+    cursor: pointer;    font-weight: 500;
+
+    transition: background-color 0.2s;    color: var(--text-primary);
+
+}    margin-bottom: 0.5rem;
+
+}
+
+.btn-primary {
+
+    background-color: #2196f3;.form-control {
+
+    border-color: #1976d2;    padding: 0.5rem 0.75rem;
+
+    color: white;    border-radius: var(--border-radius);
+
+}    border: 1px solid #ced4da;
+
+    background-color: #fff;
+
+.btn-primary:hover {    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+    background-color: #1976d2;}
+
+}
+
+.form-control:focus {
+
+.btn-success {    border-color: var(--primary-color);
+
+    background-color: #4caf50;    box-shadow: 0 0 0 0.25rem rgba(var(--primary-rgb), 0.25);
+
+    border-color: #388e3c;}
+
+    color: white;
+
+}.form-text {
+
+    color: var(--text-secondary);
+
+.btn-success:hover {    font-size: 0.875rem;
+
+    background-color: #388e3c;    margin-top: 0.25rem;
+
+}}
+
+
+
+.btn-danger {/* Checkbox de roles */
+
+    background-color: #f44336;.form-check {
+
+    border-color: #d32f2f;    padding-left: 1.75rem;
+
+    color: white;    margin-bottom: 0.5rem;
+
+}}
+
+
+
+.btn-danger:hover {.form-check-input {
+
+    background-color: #d32f2f;    width: 1rem;
+
+}    height: 1rem;
+
+    margin-top: 0.25em;
+
+/* Iconos en botones */    margin-left: -1.75rem;
+
+.btn i, .btn-action i {    border: 1px solid #adb5bd;
+
+    margin-right: 5px;    border-radius: 0.25em;
+
+}}
+
+
+
+/* Modal estilo iTOP */.form-check-input:checked {
+
+.modal-overlay {    background-color: var(--primary-color);
+
+    position: fixed;    border-color: var(--primary-color);
+
+    top: 0;}
+
+    left: 0;
+
+    right: 0;.form-check-label {
+
+    bottom: 0;    color: var(--text-primary);
+
+    background-color: rgba(0, 0, 0, 0.5);    font-weight: 400;
+
+    display: flex;}
+
+    justify-content: center;
+
+    align-items: center;/* Mensajes de error */
+
+    z-index: 1000;.error-message {
+
+}    display: block;
+
+    font-size: 0.875rem;
+
+.modal {    margin-top: 0.25rem;
+
+    background-color: white;}
+
+    border-radius: 4px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);/* Modal de eliminación */
+
+    width: 500px;#deleteUserModal .modal-header {
+
+    max-width: 90%;    background-color: #dc3545;
+
+    max-height: 90vh;    color: white;
+
+    overflow-y: auto;    border-bottom-color: #dc3545;
+
+}}
+
+
+
+.modal-header {#deleteUserModal .modal-title i {
+
+    padding: 15px;    color: white;
+
+    border-bottom: 1px solid #ddd;}
+
+    background-color: #f0f0f0;
+
+    display: flex;.alert-warning {
+
+    justify-content: space-between;    background-color: #fff3cd;
+
+    align-items: center;    border-color: #ffecb5;
+
+}    color: #664d03;
+
+    padding: 0.75rem 1rem;
+
+.modal-title {    border-radius: var(--border-radius);
+
+    font-size: 18px;    display: flex;
+
+    color: #333;    align-items: center;
+
+    margin: 0;}
+
+}
+
+/* Responsive */
+
+.modal-close {@media (max-width: 768px) {
+
+    background: none;    .table-responsive {
+
+    border: none;        border: 0;
+
+    font-size: 20px;    }
+
+    cursor: pointer;    
+
+    color: #999;    .container-fluid {
+
+}        padding: 1rem;
+
+    }
+
+.modal-body {    
+
+    padding: 15px;    .d-flex.justify-content-between {
+
+}        flex-direction: column;
+
+        gap: 1rem;
+
+.modal-footer {    }
+
+    padding: 15px;    
+
+    border-top: 1px solid #ddd;    .d-flex.justify-content-between .btn {
+
+    background-color: #f0f0f0;        width: 100%;
+
+    display: flex;    }
+
+    justify-content: flex-end;    
+
+    gap: 10px;    .table th:nth-child(4),
+
+}    .table td:nth-child(4) {
+
+        display: none;
+
+/* Formularios */    }
+
+.form-group {    
+
+    margin-bottom: 15px;    .table th:nth-child(5),
+
+}    .table td:nth-child(5) {
+
+        display: none;
+
+.form-label {    }
+
+    display: block;}
+    margin-bottom: 5px;
+    color: #555;
+    font-weight: bold;
+}
+
+.form-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #2196f3;
+}
+
+.form-error {
+    color: #f44336;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* Checkboxes de roles y permisos */
+.checkbox-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.checkbox-item input {
+    margin-right: 8px;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-overlay {
+    animation: fadeIn 0.3s;
+}
+
+/* Notificaciones */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 4px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1100;
+    animation: fadeIn 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification-success {
+    background-color: #4caf50;
+    color: white;
+}
+
+.notification-error {
+    background-color: #f44336;
+    color: white;
+}
+
+/* Estilos para visualizar roles y permisos */
+.role-badge {
+    display: inline-block;
+    background-color: #2196f3;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-size: 12px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+.permission-badge {
+    display: inline-block;
+    background-color: #4caf50;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-size: 12px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+}

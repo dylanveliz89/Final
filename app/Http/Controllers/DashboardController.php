@@ -27,15 +27,16 @@ class DashboardController extends Controller
     {
         $user = Auth::user();
         
-        // Estadísticas básicas para el dashboard
+        // Estadísticas para el dashboard
         $stats = [
-            'total_users' => User::count(),
-            'total_roles' => Role::count(),
-            'total_permissions' => Permission::count(),
-            'user_roles' => $user->roles->pluck('name')->toArray(),
+            'usuarios' => User::count(),
+            'roles' => Role::count(),
+            'permisos' => Permission::count(),
+            'hora_actual' => now()->format('H:i'),
+            'fecha_actual' => now()->format('d/m/Y'),
         ];
         
-        return view('dashboard.index', compact('stats', 'user'));
+        return view('dashboard', compact('stats', 'user'));
     }
 
     /**
@@ -46,6 +47,6 @@ class DashboardController extends Controller
     public function profile()
     {
         $user = Auth::user();
-        return view('dashboard.profile', compact('user'));
+        return view('profile', compact('user'));
     }
 }

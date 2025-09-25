@@ -41,8 +41,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
 
-// Rutas futuras para CRUD de usuarios (las agregaremos después)
-Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
-    // Aquí irán las rutas del catálogo de usuarios
-    // Route::resource('users', UserController::class);
+// Rutas para administración de usuarios, roles y permisos
+Route::middleware(['auth'])->group(function () {
+    // Gestión de usuarios
+    Route::resource('users', \App\Http\Controllers\UserController::class);
+    
+    // Gestión de roles
+    Route::resource('roles', \App\Http\Controllers\RoleController::class);
 });
