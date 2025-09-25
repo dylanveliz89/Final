@@ -60,7 +60,10 @@ class RoleController extends Controller
         $role = Role::create(['name' => $validated['name']]);
         
         if ($request->has('permissions')) {
-            $role->syncPermissions($request->permissions);
+            // Buscar los permisos por ID y obtener una colección de objetos Permission
+            $selectedPermissions = Permission::whereIn('id', $request->permissions)->get();
+            // Asignar los permisos al rol
+            $role->syncPermissions($selectedPermissions);
         }
 
         return redirect()->route('roles.index')->with('success', 'Rol creado correctamente');
@@ -98,7 +101,10 @@ class RoleController extends Controller
         $role->save();
         
         if ($request->has('permissions')) {
-            $role->syncPermissions($request->permissions);
+            // Buscar los permisos por ID y obtener una colección de objetos Permission
+            $selectedPermissions = Permission::whereIn('id', $request->permissions)->get();
+            // Asignar los permisos al rol
+            $role->syncPermissions($selectedPermissions);
         } else {
             $role->syncPermissions([]);
         }

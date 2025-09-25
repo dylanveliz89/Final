@@ -9,9 +9,6 @@
     <div class="login-card">
         <!-- Logo y título del sistema -->
         <div class="login-header">
-            <div class="logo-container">
-                <img src="{{ asset('logo macro.png') }}" alt="Logo Sistema" class="logo">
-            </div>
             <h1 class="system-title">SYSCUBE / GRUPO MACRO</h1>
             <p class="login-subtitle">Para acceder favor ingresar su email y contraseña</p>
         </div>
@@ -30,7 +27,7 @@
                     type="email" 
                     id="email" 
                     name="email" 
-                    class="form-input @error('email') error @enderror" 
+                    class="form-control @error('email') is-invalid @enderror" 
                     value="{{ old('email') }}" 
                     placeholder="tu@email.com"
                     required
@@ -38,10 +35,10 @@
                     autofocus
                 >
                 @error('email')
-                    <span class="error-message">
+                    <div class="invalid-feedback">
                         <i class="fas fa-exclamation-triangle"></i>
                         {{ $message }}
-                    </span>
+                    </div>
                 @enderror
             </div>
 
@@ -51,50 +48,51 @@
                     <i class="fas fa-lock"></i>
                     Contraseña
                 </label>
-                <div class="password-input-container">
+                <div class="input-group">
                     <input 
                         type="password" 
                         id="password" 
                         name="password" 
-                        class="form-input @error('password') error @enderror" 
+                        class="form-control @error('password') is-invalid @enderror" 
                         placeholder="Tu contraseña"
                         required
                         autocomplete="current-password"
                     >
-                    <button type="button" class="password-toggle" onclick="togglePassword()">
+                    <button type="button" class="btn btn-outline-secondary" onclick="togglePassword()">
                         <i class="fas fa-eye" id="password-toggle-icon"></i>
                     </button>
                 </div>
                 @error('password')
-                    <span class="error-message">
+                    <div class="invalid-feedback">
                         <i class="fas fa-exclamation-triangle"></i>
                         {{ $message }}
-                    </span>
+                    </div>
                 @enderror
             </div>
 
             <!-- Recordar sesión -->
-            <div class="form-group remember-group">
-                <label class="checkbox-label">
-                    <input type="checkbox" name="remember" class="checkbox-input">
-                    <span class="checkbox-custom"></span>
+            <div class="form-check mb-3">
+                <input type="checkbox" name="remember" class="form-check-input" id="remember">
+                <label class="form-check-label" for="remember">
                     Recordar mi sesión
                 </label>
             </div>
 
             <!-- Mensajes de error generales -->
             @error('login')
-                <div class="login-error">
+                <div class="alert alert-danger">
                     <i class="fas fa-exclamation-circle"></i>
                     {{ $message }}
                 </div>
             @enderror
 
             <!-- Botón de login -->
-            <button type="submit" class="login-button">
-                <i class="fas fa-sign-in-alt"></i>
-                Iniciar Sesión
-            </button>
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Iniciar Sesión
+                </button>
+            </div>
         </form>
 
         <!-- Footer -->
@@ -109,7 +107,6 @@
 <script>
 /**
  * Función para mostrar/ocultar contraseña
- * EXPLICACIÓN: Esta función permite al usuario ver su contraseña mientras la escribe
  */
 function togglePassword() {
     const passwordInput = document.getElementById('password');
@@ -126,20 +123,12 @@ function togglePassword() {
 
 /**
  * Auto-focus en el primer campo con error
- * EXPLICACIÓN: Si hay errores, enfocar automáticamente el campo problemático
  */
 document.addEventListener('DOMContentLoaded', function() {
-    const errorInput = document.querySelector('.form-input.error');
+    const errorInput = document.querySelector('.is-invalid');
     if (errorInput) {
         errorInput.focus();
     }
-    
-    // Verificar que la imagen de fondo se carga correctamente
-    console.log('Verificando fondo de la página de login...');
-    console.log('Ruta de la imagen esperada: {{ asset("images/fondo1.png") }}');
 });
 </script>
-
-<!-- Script para verificar carga de imagen de fondo -->
-<script src="{{ asset('js/check-background.js') }}"></script>
 @endsection

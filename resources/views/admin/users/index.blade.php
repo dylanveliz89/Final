@@ -1,8 +1,12 @@
-@extends('layouts.dashboard')
+@extends('layouts.app')@extends('layouts.app')
 
-@section('title', 'Gestión de Usuarios - Administración')
 
-@section('styles')
+
+@section('title', 'Gestión de Usuarios - Administración')@section('title', 'Gestión de Usuarios')
+
+
+
+@section('content')@section('styles')
 
 <div class="admin-container"><style>
 

@@ -2,46 +2,51 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
 
 class UserSeeder extends Seeder
 {
     /**
      * Run the database seeds.
+     *
+     * @return void
      */
-    public function run(): void
+    public function run()
     {
-        // Crear usuario administrador
+        // Crear un usuario administrador
         $admin = User::create([
-            'name' => 'Administrador del Sistema',
-            'email' => 'admin@proyecto.com',
+            'name' => 'Administrador',
+            'email' => 'admin@example.com',
             'password' => Hash::make('password'),
         ]);
-
+        
         // Asignar rol de administrador
-        $admin->assignRole('Administrador');
-
-        // Crear usuario editor
+        $adminRole = Role::where('name', 'Administrador')->first();
+        $admin->assignRole($adminRole);
+        
+        // Crear un usuario editor
         $editor = User::create([
             'name' => 'Editor',
-            'email' => 'editor@proyecto.com',
+            'email' => 'editor@example.com',
             'password' => Hash::make('password'),
         ]);
-
+        
         // Asignar rol de editor
-        $editor->assignRole('Editor');
-
-        // Crear usuario consultor
+        $editorRole = Role::where('name', 'Editor')->first();
+        $editor->assignRole($editorRole);
+        
+        // Crear un usuario consultor
         $consultor = User::create([
             'name' => 'Consultor',
-            'email' => 'consultor@proyecto.com',
+            'email' => 'consultor@example.com',
             'password' => Hash::make('password'),
         ]);
-
+        
         // Asignar rol de consultor
-        $consultor->assignRole('Consultor');
+        $consultorRole = Role::where('name', 'Consultor')->first();
+        $consultor->assignRole($consultorRole);
     }
 }

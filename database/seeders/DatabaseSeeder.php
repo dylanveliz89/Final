@@ -14,10 +14,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // Ejecutamos nuestro seeder de roles y permisos
-        $this->call(PermissionSeeder::class);
-        
-        // Ejecutamos nuestro seeder de usuarios
-        $this->call(UserSeeder::class);
+        // Ejecutar los seeders en el orden correcto
+        $this->call([
+            PermissionSeeder::class,
+            UserSeeder::class,
+        ]);
     }
 }
