@@ -55,7 +55,10 @@ class UserController extends Controller
         ]);
 
         if ($request->has('roles')) {
-            $user->assignRole($request->roles);
+            // Buscar los roles por ID y obtener una colección de objetos Role
+            $selectedRoles = Role::whereIn('id', $request->roles)->get();
+            // Asignar los roles al usuario usando sus nombres
+            $user->syncRoles($selectedRoles);
         }
 
         return redirect()->route('users.index')->with('success', 'Usuario creado correctamente');
@@ -114,7 +117,10 @@ class UserController extends Controller
         $user->save();
 
         if ($request->has('roles')) {
-            $user->syncRoles($request->roles);
+            // Buscar los roles por ID y obtener una colección de objetos Role
+            $selectedRoles = Role::whereIn('id', $request->roles)->get();
+            // Sincronizar los roles del usuario
+            $user->syncRoles($selectedRoles);
         } else {
             $user->syncRoles([]);
         }
