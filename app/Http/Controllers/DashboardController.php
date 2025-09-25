@@ -27,15 +27,7 @@ class DashboardController extends Controller
     {
         $user = Auth::user();
         
-        // Estadísticas básicas para el dashboard
-        $stats = [
-            'total_users' => User::count(),
-            'total_roles' => Role::count(),
-            'total_permissions' => Permission::count(),
-            'user_roles' => $user->roles->pluck('name')->toArray(),
-        ];
-        
-        return view('dashboard.index', compact('stats', 'user'));
+        return view('dashboard.index', compact('user'));
     }
 
     /**

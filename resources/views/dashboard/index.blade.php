@@ -11,65 +11,6 @@
         </div>
     </div>
     
-    <!-- Tarjetas de estadísticas -->
-    <div class="row mb-4">
-        <div class="col-md-3">
-            <div class="card text-white bg-primary mb-3">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h2 class="card-title h1">{{ $stats['total_users'] }}</h2>
-                            <p class="card-text">Usuarios Totales</p>
-                        </div>
-                        <i class="fas fa-users fa-2x"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="col-md-3">
-            <div class="card text-white bg-success mb-3">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h2 class="card-title h1">{{ $stats['total_roles'] }}</h2>
-                            <p class="card-text">Roles Activos</p>
-                        </div>
-                        <i class="fas fa-user-shield fa-2x"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="col-md-3">
-            <div class="card text-white bg-info mb-3">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h2 class="card-title h1">{{ $stats['total_permissions'] }}</h2>
-                            <p class="card-text">Permisos</p>
-                        </div>
-                        <i class="fas fa-key fa-2x"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="col-md-3">
-            <div class="card text-white bg-secondary mb-3">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h2 class="card-title h1" id="currentTime">{{ date('H:i') }}</h2>
-                            <p class="card-text">Hora Actual</p>
-                        </div>
-                        <i class="fas fa-clock fa-2x"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    
     <div class="row">
         <!-- Panel de acciones rápidas -->
         <div class="col-md-6">
@@ -143,16 +84,6 @@
 
 @section('scripts')
 <script>
-// Auto-actualizar la hora cada minuto
-setInterval(function() {
-    const now = new Date();
-    const timeElement = document.getElementById('currentTime');
-    if (timeElement) {
-        timeElement.textContent = now.toLocaleTimeString('es-ES', {
-            hour: '2-digit',
-            minute: '2-digit'
-        });
-    }
-}, 60000);
+// Scripts personalizados del dashboard
 </script>
 @endsection

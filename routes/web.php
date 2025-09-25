@@ -41,11 +41,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
 
-// Rutas para administración de usuarios y roles
+// Rutas para administración de usuarios, roles y permisos
 Route::middleware(['auth'])->group(function () {
     // Gestión de usuarios
     Route::resource('users', \App\Http\Controllers\UserController::class);
     
     // Gestión de roles
     Route::resource('roles', \App\Http\Controllers\RoleController::class);
+    
+    // Gestión de permisos
+    Route::resource('permissions', \App\Http\Controllers\PermissionController::class)->except(['create', 'edit', 'show']);
 });

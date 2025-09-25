@@ -45,10 +45,22 @@
                         </li>
                         @endcan
                         @can('ver_roles')
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('roles.index') }}">
-                                <i class="fas fa-user-tag"></i> Roles
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="securityDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-shield-alt"></i> Seguridad
                             </a>
+                            <ul class="dropdown-menu" aria-labelledby="securityDropdown">
+                                <li>
+                                    <a class="dropdown-item" href="{{ route('roles.index') }}">
+                                        <i class="fas fa-user-tag"></i> Roles
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{{ route('permissions.index') }}">
+                                        <i class="fas fa-key"></i> Permisos
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
                         @endcan
                     </ul>

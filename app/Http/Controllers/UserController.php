@@ -18,9 +18,6 @@ class UserController extends Controller
         $this->middleware('auth');
     }
     
-    /**
-     * Display a listing of the users.
-     */
     public function index()
     {
         if (!auth()->user()->can('ver_usuarios')) {
@@ -32,9 +29,6 @@ class UserController extends Controller
         return view('users.index', compact('users', 'roles'));
     }
 
-    /**
-     * Store a newly created user in storage.
-     */
     public function store(Request $request)
     {
         if (!auth()->user()->can('crear_usuarios')) {
@@ -64,9 +58,6 @@ class UserController extends Controller
         return redirect()->route('users.index')->with('success', 'Usuario creado correctamente');
     }
 
-    /**
-     * Show the form for creating a new user.
-     */
     public function create()
     {
         if (!auth()->user()->can('crear_usuarios')) {
@@ -77,9 +68,6 @@ class UserController extends Controller
         return view('users.create', compact('roles'));
     }
 
-    /**
-     * Show the form for editing the specified user.
-     */
     public function edit(User $user)
     {
         if (!auth()->user()->can('editar_usuarios')) {
@@ -91,9 +79,6 @@ class UserController extends Controller
         return view('users.edit', compact('user', 'roles', 'userRoles'));
     }
 
-    /**
-     * Update the specified user in storage.
-     */
     public function update(Request $request, User $user)
     {
         if (!auth()->user()->can('editar_usuarios')) {
@@ -117,9 +102,9 @@ class UserController extends Controller
         $user->save();
 
         if ($request->has('roles')) {
-            // Buscar los roles por ID y obtener una colección de objetos Role
+         
             $selectedRoles = Role::whereIn('id', $request->roles)->get();
-            // Sincronizar los roles del usuario
+          
             $user->syncRoles($selectedRoles);
         } else {
             $user->syncRoles([]);
@@ -128,16 +113,12 @@ class UserController extends Controller
         return redirect()->route('users.index')->with('success', 'Usuario actualizado correctamente');
     }
 
-    /**
-     * Remove the specified user from storage.
-     */
     public function destroy(User $user)
     {
         if (!auth()->user()->can('eliminar_usuarios')) {
             return redirect()->route('users.index')->with('error', 'No tienes permiso para eliminar usuarios');
         }
-        
-        // No permitir que se elimine a sí mismo
+    
         if ($user->id === auth()->id()) {
             return redirect()->route('users.index')->with('error', 'No puedes eliminar tu propio usuario');
         }
