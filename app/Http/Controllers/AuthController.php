@@ -36,12 +36,11 @@ class AuthController extends Controller
         // Validar los datos del formulario
         $validator = Validator::make($request->all(), [
             'email' => 'required|email',
-            'password' => 'required|min:6',
+            'password' => 'required',
         ], [
             'email.required' => 'El email es obligatorio',
             'email.email' => 'Debe ser un email válido',
             'password.required' => 'La contraseña es obligatoria',
-            'password.min' => 'La contraseña debe tener al menos 6 caracteres',
         ]);
 
         if ($validator->fails()) {
