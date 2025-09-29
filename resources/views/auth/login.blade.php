@@ -1,15 +1,15 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('title', 'Iniciar Sesión - Sistema Web')
-
-@section('body-class', 'login-page')
 
 @section('content')
 <div class="login-container">
     <div class="login-card">
         <!-- Logo y título del sistema -->
         <div class="login-header">
-            <h1 class="system-title">SYSCUBE / GRUPO MACRO</h1>
+            <div class="text-center mb-3">
+                <img src="{{ asset('Logo_Macro.png') }}" alt="Logo Macro" class="img-fluid" style="max-height: 120px;">
+            </div>
             <p class="login-subtitle">Para acceder favor ingresar su email y contraseña</p>
         </div>
 
@@ -122,13 +122,21 @@ function togglePassword() {
 }
 
 /**
- * Auto-focus en el primer campo con error
+ * Auto-focus en el primer campo con error y aplicar fondo
  */
 document.addEventListener('DOMContentLoaded', function() {
+    // Auto-focus en campos con error
     const errorInput = document.querySelector('.is-invalid');
     if (errorInput) {
         errorInput.focus();
     }
+    
+    // Aplicar fondo de pantalla
+    document.body.style.backgroundImage = "url('{{ asset('images/FONDO.png') }}')";
+    document.body.style.backgroundSize = "cover";
+    document.body.style.backgroundPosition = "center center";
+    document.body.style.backgroundRepeat = "no-repeat";
+    document.body.style.backgroundAttachment = "fixed";
 });
 </script>
 @endsection

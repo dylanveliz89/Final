@@ -1,0 +1,18 @@
+/* Archivo específico para el fondo de pantalla del login */
+body.login-page {
+    background: url('../images/FONDO.png') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estilos para asegurar que el contenedor de login esté correctamente posicionado */
+body.login-page .login-container {
+    z-index: 10;
+    position: relative;
+}

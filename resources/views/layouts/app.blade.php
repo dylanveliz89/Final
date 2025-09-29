@@ -26,7 +26,9 @@
     <header>
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
             <div class="container">
-                <a class="navbar-brand" href="{{ route('dashboard') }}">Sistema Web</a>
+                <a class="navbar-brand" href="{{ route('dashboard') }}">
+                    <img src="{{ asset('Logo_Macro.png') }}" alt="Logo Macro" class="img-fluid">
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -97,13 +99,6 @@
     <main class="py-4">
         @yield('content')
     </main>
-    
-    <!-- Footer -->
-    <footer class="footer bg-light text-center py-3 mt-5">
-        <div class="container">
-            <span class="text-muted">Sistema Web - Proyecto Final © {{ date('Y') }}</span>
-        </div>
-    </footer>
     
     <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

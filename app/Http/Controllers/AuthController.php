@@ -57,7 +57,7 @@ class AuthController extends Controller
             // Regenerar la sesión por seguridad
             $request->session()->regenerate();
             
-            // Redirigir al dashboard con mensaje de éxito
+            // Redirigir al dashboard 
             return redirect()->route('dashboard')
                 ->with('success', '¡Bienvenido ' . Auth::user()->name . '!');
         }

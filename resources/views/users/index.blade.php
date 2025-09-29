@@ -39,9 +39,36 @@
                                     <td>{{ $user->name }}</td>
                                     <td>{{ $user->email }}</td>
                                     <td>
-                                        @foreach ($user->roles as $role)
-                                            <span class="badge bg-info">{{ $role->name }}</span>
-                                        @endforeach
+                                        @if($user->roles->count() > 0)
+                                            @php
+                                                // Definir la jerarquía de roles
+                                                $roleHierarchy = [
+                                                    'Administrador' => 1,
+                                                    'Editor' => 2,
+                                                    'Verificador' => 3,
+                                                    'Consultor' => 4,
+                                                ];
+                                                
+                                                $highestRole = null;
+                                                $highestRank = PHP_INT_MAX;
+                                                
+                                                // Encontrar el rol de mayor jerarquía
+                                                foreach ($user->roles as $role) {
+                                                    if (isset($roleHierarchy[$role->name]) && $roleHierarchy[$role->name] < $highestRank) {
+                                                        $highestRole = $role;
+                                                        $highestRank = $roleHierarchy[$role->name];
+                                                    }
+                                                }
+                                            @endphp
+                                            
+                                            @if($highestRole)
+                                                <span class="badge bg-info">{{ $highestRole->name }}</span>
+                                            @else
+                                                <span class="badge bg-info">{{ $user->roles->first()->name }}</span>
+                                            @endif
+                                        @else
+                                            <span class="badge bg-secondary">Sin rol</span>
+                                        @endif
                                     </td>
                                     <td>
                                         <div class="btn-group">

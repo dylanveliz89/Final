@@ -60,7 +60,6 @@ class PermissionController extends Controller
             return redirect()->route('permissions.index')->with('error', 'No tienes permiso para eliminar permisos');
         }
         
-        // Verificar si el permiso está siendo usado por algún rol
         if ($permission->roles()->count() > 0) {
             return redirect()->route('permissions.index')
                 ->with('error', 'No se puede eliminar este permiso porque está asignado a uno o más roles');

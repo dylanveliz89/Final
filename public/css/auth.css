@@ -1,17 +1,9 @@
-/**
- * ESTILOS DE AUTENTICACIÓN - AUTH.CSS
- * ==================================
- * 
- * Estilos específicos para la página de login
- * Inspirado en el diseño elegante de sqbo.net
- */
 
-/* Página de login */
 .login-page {
-    /* CORREGIDO: Aseguramos la ruta correcta a la imagen (sin '../') */
-    background: url('/images/fondo1.png') center center / cover no-repeat fixed;
-    /* NOTA: En Laravel, las rutas públicas comienzan desde 'public', así que no usamos '../' */
-    background-color: #f0f0f0; /* Color fallback muy claro si no carga la imagen */
+    /* Cambiamos solo la ruta de la imagen de fondo */
+    background: url('../images/FONDO.png') center center / cover no-repeat fixed;
+    /* Color fallback por si no carga la imagen */
+    background-color: #f0f0f0;
     min-height: 100vh;
     display: flex;
     align-items: center;

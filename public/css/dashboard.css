@@ -1,12 +1,4 @@
-/**
- * ESTILOS DEL DASHBOARD - DASHBOARD.CSS
- * ===================================
- * 
- * Estilos para el panel de control principal del sistema
- * CSS completamente separado del HTML como solicitaste
- */
 
-/* Página del dashboard */
 .dashboard-page {
     background-color: #f1f5f9;
     min-height: 100vh;

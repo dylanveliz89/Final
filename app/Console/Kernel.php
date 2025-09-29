@@ -19,6 +19,15 @@ class Kernel extends ConsoleKernel
     }
 
     /**
+     * The Artisan commands provided by your application.
+     *
+     * @var array
+     */
+    protected $commands = [
+        \App\Console\Commands\OptimizeApp::class,
+    ];
+
+    /**
      * Register the commands for the application.
      *
      * @return void
